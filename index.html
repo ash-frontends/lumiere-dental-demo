@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Dental Studio — Cosmetic Dentistry for the Modern Professional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            ocean: { 900: '#0B1F3A', 800: '#0F2A50', 700: '#133466', 600: '#1A4080' },
+            travertine: { 50: '#FAF8F5', 100: '#F3EFE8', 200: '#E8E0D0', 300: '#D6CAB5' },
+            gold: { 400: '#C9A96E', 500: '#B8924F', 600: '#A07840' },
+            slate: { 50: '#F8F9FA', 100: '#F1F3F5' },
+          },
+          letterSpacing: { widest: '0.25em', superwide: '0.35em' },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+
+    /* Global */
+    body { font-family: 'Outfit', sans-serif; background: #FAF8F5; color: #1a1a1a; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+    /* NAV GLASSMORPHISM */
+    .nav-glass {
+      background: rgba(250, 248, 245, 0.82);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+    }
+    .nav-scrolled {
+      box-shadow: 0 2px 40px rgba(11, 31, 58, 0.08);
+    }
+
+    /* HERO */
+    .hero-bg {
+      background: linear-gradient(135deg, #0B1F3A 0%, #0F2A50 45%, #133466 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,169,110,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 80% at 10% 80%, rgba(26,64,128,0.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+    }
+    .hero-arc {
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 80px;
+      background: #FAF8F5;
+      clip-path: ellipse(56% 100% at 50% 100%);
+    }
+    .hero-circle {
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.15);
+      pointer-events: none;
+    }
+    .hero-circle2 {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.1);
+      pointer-events: none;
+    }
+
+    /* HEADLINE ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.15s both; }
+    .anim-2 { animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.35s both; }
+    .anim-3 { animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.55s both; }
+    .anim-4 { animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.75s both; }
+    .anim-5 { animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.95s both; }
+
+    /* GOLD LINE */
+    .gold-divider {
+      display: block;
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, #C9A96E, #B8924F);
+      border-radius: 1px;
+    }
+
+    /* CTA BUTTON */
+    .btn-primary {
+      background: linear-gradient(135deg, #C9A96E 0%, #B8924F 100%);
+      color: #0B1F3A;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      padding: 1rem 2.5rem;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.25s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 32px rgba(201,169,110,0.45);
+      transform: translateY(-1px);
+    }
+    .btn-primary:hover::after { background: rgba(255,255,255,0.1); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      border: 1px solid rgba(201,169,110,0.5);
+      color: #C9A96E;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      padding: 0.875rem 2rem;
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, color 0.25s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      border-color: #C9A96E;
+      background: rgba(201,169,110,0.08);
+      color: #C9A96E;
+    }
+
+    /* TRUST STRIP */
+    .trust-strip {
+      background: #F3EFE8;
+      border-top: 1px solid #E8E0D0;
+      border-bottom: 1px solid #E8E0D0;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #5a5047;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .trust-badge svg { flex-shrink: 0; }
+    .trust-sep {
+      width: 1px;
+      height: 28px;
+      background: #D6CAB5;
+      flex-shrink: 0;
+    }
+
+    /* SERVICE CARDS */
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #E8E0D0;
+      border-radius: 3px;
+      overflow: hidden;
+      transition: box-shadow 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+      position: relative;
+    }
+    .service-card:hover {
+      box-shadow: 0 20px 60px rgba(11,31,58,0.1);
+      transform: translateY(-4px);
+      border-color: #C9A96E;
+    }
+    .service-card-img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .service-icon-box {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #0B1F3A, #133466);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-learn-more {
+      color: #C9A96E;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s ease;
+      cursor: pointer;
+    }
+    .card-learn-more:hover { gap: 0.75rem; }
+
+    /* TESTIMONIALS */
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid #E8E0D0;
+      border-radius: 3px;
+      padding: 2.25rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: #E8E0D0;
+      position: absolute;
+      top: 0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .stars { color: #C9A96E; letter-spacing: 0.1em; font-size: 0.85rem; }
+
+    /* FORM SECTION */
+    .form-section {
+      background: linear-gradient(160deg, #0B1F3A 0%, #0F2A50 60%, #133466 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .form-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 0% 100%, rgba(201,169,110,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .form-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 4px;
+      backdrop-filter: blur(8px);
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 2px;
+      color: #FAF8F5;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      padding: 0.85rem 1.1rem;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: rgba(250,248,245,0.35); }
+    .form-input:focus {
+      border-color: #C9A96E;
+      background: rgba(255,255,255,0.09);
+    }
+    .form-input option { background: #0B1F3A; color: #FAF8F5; }
+    .form-label {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.85);
+      margin-bottom: 0.4rem;
+    }
+    input[type="date"].form-input::-webkit-calendar-picker-indicator {
+      filter: invert(0.7) sepia(1) saturate(0.5) hue-rotate(340deg);
+      cursor: pointer;
+    }
+    .form-section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 7rem;
+      font-weight: 300;
+      color: rgba(201,169,110,0.07);
+      line-height: 1;
+      position: absolute;
+      top: -1rem;
+      right: -1rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* SUCCESS STATE */
+    .success-box {
+      display: none;
+      background: rgba(201,169,110,0.1);
+      border: 1px solid rgba(201,169,110,0.35);
+      border-radius: 3px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0B1F3A;
+      border-top: 1px solid rgba(201,169,110,0.15);
+    }
+    .footer-link {
+      color: rgba(250,248,245,0.45);
+      font-size: 0.8rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: #C9A96E; }
+
+    /* ABOUT SECTION */
+    .about-stat {
+      border-left: 2px solid #C9A96E;
+      padding-left: 1.25rem;
+    }
+
+    /* FLOATING PHONE */
+    .phone-pill {
+      background: rgba(201,169,110,0.12);
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 100px;
+      padding: 0.3rem 1rem;
+      color: #C9A96E;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .phone-pill:hover { background: rgba(201,169,110,0.2); }
+
+    /* MOBILE SCROLL SNAP for cards */
+    .cards-scroll {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card-snap { scroll-snap-align: start; }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C9A96E;
+    }
+
+    /* PROCESS STEP */
+    .process-step { position: relative; }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 24px; left: calc(100% + 1px);
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, #D6CAB5, transparent);
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .process-step:not(:last-child)::after { display: none; }
+      .hero-circle, .hero-circle2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     STICKY GLASSMORPHISM NAV
+═══════════════════════════════════════════════ -->
+<nav id="mainNav" class="nav-glass fixed top-0 left-0 right-0 z-50 transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[70px] flex items-center justify-between gap-4">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 flex-shrink-0">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="2" fill="#0B1F3A"/>
+        <path d="M8 20C8 15 10 10 14 9C18 10 20 15 20 20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="7.5" r="2" fill="#C9A96E"/>
+      </svg>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#0B1F3A;line-height:1.1;letter-spacing:0.02em;">Lumière</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:0.52rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#8a7a6a;margin-top:1px;">Dental Studio</div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#services" class="text-xs font-medium tracking-widest uppercase text-gray-500 hover:text-[#0B1F3A] transition-colors" style="letter-spacing:0.14em;">Services</a>
+      <a href="#about" class="text-xs font-medium tracking-widest uppercase text-gray-500 hover:text-[#0B1F3A] transition-colors" style="letter-spacing:0.14em;">About</a>
+      <a href="#testimonials" class="text-xs font-medium tracking-widest uppercase text-gray-500 hover:text-[#0B1F3A] transition-colors" style="letter-spacing:0.14em;">Results</a>
+      <a href="#contact" class="text-xs font-medium tracking-widest uppercase text-gray-500 hover:text-[#0B1F3A] transition-colors" style="letter-spacing:0.14em;">Contact</a>
+    </div>
+
+    <!-- Right: Phone + CTA -->
+    <div class="flex items-center gap-3">
+      <a href="tel:+12125550184" class="phone-pill hidden sm:flex items-center gap-1.5">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path></svg>
+        (212) 555-0184
+      </a>
+      <a href="#contact" class="btn-primary text-xs" style="padding:0.65rem 1.4rem;">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex items-center pt-[70px] relative">
+  <div class="hero-grain"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-arc"></div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-24 relative z-10 w-full">
+    <div class="max-w-2xl">
+      <div class="anim-1 section-label text-[#C9A96E] mb-5">New York's Premier Smile Atelier</div>
+
+      <h1 class="anim-2 text-white" style="font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:300;line-height:1.1;letter-spacing:-0.01em;">
+        Cosmetic Dentistry<br/>
+        <em style="font-style:italic;font-weight:300;">for the Modern</em><br/>
+        <span style="font-weight:600;">Professional.</span>
+      </h1>
+
+      <div class="anim-3 mt-7 flex items-center gap-4">
+        <span class="gold-divider"></span>
+        <p style="color:rgba(250,248,245,0.65);font-size:1rem;font-weight:300;line-height:1.7;max-width:420px;">
+          Bespoke smile transformations engineered for discretion, precision, and lasting confidence. Trusted by executives, creatives, and public figures.
+        </p>
+      </div>
+
+      <div class="anim-4 mt-10 flex flex-wrap items-center gap-4">
+        <a href="#contact" class="btn-primary">Request Private Consultation</a>
+        <a href="#services" class="btn-outline">Explore Treatments</a>
+      </div>
+
+      <!-- Hero Trust Micro-Bar -->
+      <div class="anim-5 mt-12 flex flex-wrap gap-6">
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#C9A96E"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span style="color:rgba(250,248,245,0.6);font-size:0.78rem;letter-spacing:0.05em;">5.0 — 600+ Reviews</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span style="color:rgba(250,248,245,0.6);font-size:0.78rem;letter-spacing:0.05em;">Board-Certified Specialists</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span style="color:rgba(250,248,245,0.6);font-size:0.78rem;letter-spacing:0.05em;">Same-Week Appointments</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRUST / PRESS STRIP
+═══════════════════════════════════════════════ -->
+<section class="trust-strip py-5 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div class="trust-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A96E"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Rated #1 Cosmetic Dentist NYC
+      </div>
+      <div class="trust-sep hidden sm:block"></div>
+      <div class="trust-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        As Featured in Vogue & Architectural Digest
+      </div>
+      <div class="trust-sep hidden sm:block"></div>
+      <div class="trust-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        American Academy of Cosmetic Dentistry
+      </div>
+      <div class="trust-sep hidden sm:block"></div>
+      <div class="trust-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        2,400+ Smile Transformations
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES GRID
+═══════════════════════════════════════════════ -->
+<section id="services" class="py-24 px-5 sm:px-8 bg-[#FAF8F5]">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-14 max-w-xl">
+      <div class="section-label mb-4">Our Treatments</div>
+      <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:400;line-height:1.15;color:#0B1F3A;">
+        Crafted Smiles,<br/><em>Enduring Results</em>
+      </h2>
+      <p class="mt-4 text-gray-500 text-sm leading-relaxed font-light" style="max-width:400px;">
+        Each treatment plan is architected around your unique anatomy, aesthetic goals, and lifestyle — with no two plans alike.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- VENEERS -->
+      <div class="service-card group">
+        <div class="relative overflow-hidden" style="height:220px;background:linear-gradient(135deg,#0B1F3A,#1A4080);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;">
+              <rect x="10" y="20" width="60" height="45" rx="4" stroke="white" stroke-width="2"/>
+              <path d="M10 34 H70" stroke="white" stroke-width="1.5"/>
+              <rect x="18" y="40" width="12" height="18" rx="2" fill="white"/>
+              <rect x="34" y="40" width="12" height="18" rx="2" fill="white"/>
+              <rect x="50" y="40" width="12" height="18" rx="2" fill="white"/>
+            </svg>
+          </div>
+          <div style="position:absolute;bottom:1.25rem;left:1.25rem;display:flex;align-items:center;gap:0.75rem;">
+            <div class="service-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M12 2C8 2 5 5.5 5 10c0 3 1.5 6 4 8l1 4h4l1-4c2.5-2 4-5 4-8 0-4.5-3-8-7-8z"/></svg>
+            </div>
+            <span style="color:rgba(250,248,245,0.5);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;">Treatment 01</span>
+          </div>
+          <div style="position:absolute;top:0;right:0;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,0.12),transparent);transform:translate(30%,-30%);"></div>
+        </div>
+        <div class="p-7">
+          <h3 style="font-size:1.6rem;font-weight:400;color:#0B1F3A;margin-bottom:0.5rem;">Porcelain Veneers</h3>
+          <p class="text-gray-500 text-sm leading-relaxed font-light mb-6">Ultra-thin, hand-crafted porcelain shells bonded precisely to resurface your smile. Natural translucency. Stain-resistant. Permanent.</p>
+          <div class="flex items-center justify-between">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:#8a7a6a;letter-spacing:0.05em;">From <strong style="color:#0B1F3A;font-size:1.1rem;">$1,200</strong> / tooth</div>
+            <a href="#contact" class="card-learn-more">
+              Enquire
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVISALIGN -->
+      <div class="service-card group" style="border-color:#C9A96E;">
+        <div class="relative overflow-hidden" style="height:220px;background:linear-gradient(135deg,#1a1a1a,#2d2d2d);">
+          <div style="position:absolute;top:0.75rem;right:0.75rem;background:linear-gradient(135deg,#C9A96E,#B8924F);color:#0B1F3A;font-family:'Outfit',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:1px;">Most Popular</div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.15;">
+              <path d="M15 40 Q20 20 40 20 Q60 20 65 40 Q60 60 40 60 Q20 60 15 40Z" stroke="white" stroke-width="2"/>
+              <path d="M20 38 Q25 24 40 24 Q55 24 60 38" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <div style="position:absolute;bottom:1.25rem;left:1.25rem;display:flex;align-items:center;gap:0.75rem;">
+            <div class="service-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12 Q12 8 16 12 Q12 16 8 12"/></svg>
+            </div>
+            <span style="color:rgba(250,248,245,0.5);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;">Treatment 02</span>
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 style="font-size:1.6rem;font-weight:400;color:#0B1F3A;margin-bottom:0.5rem;">Invisalign®</h3>
+          <p class="text-gray-500 text-sm leading-relaxed font-light mb-6">Near-invisible aligners that straighten your teeth discreetly — without wires, brackets, or interruptions to your professional life.</p>
+          <div class="flex items-center justify-between">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:#8a7a6a;letter-spacing:0.05em;">From <strong style="color:#0B1F3A;font-size:1.1rem;">$4,500</strong></div>
+            <a href="#contact" class="card-learn-more">
+              Enquire
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPLANTS -->
+      <div class="service-card group">
+        <div class="relative overflow-hidden" style="height:220px;background:linear-gradient(135deg,#0F2A50,#0B1F3A);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;">
+              <rect x="34" y="8" width="12" height="32" rx="4" stroke="white" stroke-width="2"/>
+              <path d="M30 38 H50 L54 70 H26 L30 38Z" stroke="white" stroke-width="1.5"/>
+              <line x1="30" y1="50" x2="50" y2="50" stroke="white" stroke-width="1" opacity="0.5"/>
+              <line x1="28" y1="60" x2="52" y2="60" stroke="white" stroke-width="1" opacity="0.5"/>
+            </svg>
+          </div>
+          <div style="position:absolute;bottom:1.25rem;left:1.25rem;display:flex;align-items:center;gap:0.75rem;">
+            <div class="service-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v8m0 0L8 7m4 4l4-4"/><rect x="5" y="14" width="14" height="7" rx="2"/></svg>
+            </div>
+            <span style="color:rgba(250,248,245,0.5);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;">Treatment 03</span>
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 style="font-size:1.6rem;font-weight:400;color:#0B1F3A;margin-bottom:0.5rem;">Dental Implants</h3>
+          <p class="text-gray-500 text-sm leading-relaxed font-light mb-6">Titanium-rooted, ceramic-crowned replacements that look, feel, and function identically to natural teeth — for a lifetime.</p>
+          <div class="flex items-center justify-between">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:#8a7a6a;letter-spacing:0.05em;">From <strong style="color:#0B1F3A;font-size:1.1rem;">$3,200</strong> / implant</div>
+            <a href="#contact" class="card-learn-more">
+              Enquire
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT / STATS
+═══════════════════════════════════════════════ -->
+<section id="about" class="py-24 px-5 sm:px-8 bg-[#F3EFE8]">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- LEFT: TEXT -->
+      <div>
+        <div class="section-label mb-5">About Lumière</div>
+        <h2 style="font-size:clamp(2rem,3.2vw,2.8rem);font-weight:400;line-height:1.15;color:#0B1F3A;">
+          The Intersection of <em>Art</em> and<br/>Clinical Excellence
+        </h2>
+        <p class="mt-5 text-gray-500 text-sm leading-relaxed font-light" style="max-width:420px;">
+          Founded by Dr. Elena Marchetti, a graduate of NYU College of Dentistry and fellow of the American Academy of Cosmetic Dentistry, Lumière was built on a single conviction: that the best clinical outcomes and the most beautiful aesthetic results are not in conflict — they are inseparable.
+        </p>
+        <p class="mt-4 text-gray-500 text-sm leading-relaxed font-light" style="max-width:420px;">
+          Our studio operates with appointment-only access, a private consultation suite, and a dedicated patient concierge. Your experience is as considered as your results.
+        </p>
+        <div class="mt-8">
+          <a href="#contact" class="btn-primary" style="background:linear-gradient(135deg,#0B1F3A,#133466);color:#FAF8F5;">Meet Dr. Marchetti</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: STATS -->
+      <div class="grid grid-cols-2 gap-8">
+        <div class="about-stat">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#0B1F3A;line-height:1;">18<span style="font-size:1.8rem;color:#C9A96E;">+</span></div>
+          <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8a7a6a;margin-top:0.4rem;">Years of Practice</div>
+        </div>
+        <div class="about-stat">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#0B1F3A;line-height:1;">2.4k<span style="font-size:1.8rem;color:#C9A96E;">+</span></div>
+          <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8a7a6a;margin-top:0.4rem;">Smile Transformations</div>
+        </div>
+        <div class="about-stat">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#0B1F3A;line-height:1;">5.0<span style="font-size:1.8rem;color:#C9A96E;">★</span></div>
+          <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8a7a6a;margin-top:0.4rem;">Average Patient Rating</div>
+        </div>
+        <div class="about-stat">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#0B1F3A;line-height:1;">98<span style="font-size:1.8rem;color:#C9A96E;">%</span></div>
+          <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8a7a6a;margin-top:0.4rem;">Patient Retention Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROCESS
+═══════════════════════════════════════════════ -->
+<section class="py-24 px-5 sm:px-8 bg-[#FAF8F5]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="section-label mb-4 flex justify-center">Our Process</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.2;color:#0B1F3A;">Four Steps to Your<br/><em>Perfect Smile</em></h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+      <div class="process-step text-center">
+        <div style="width:48px;height:48px;border-radius:50%;background:#0B1F3A;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <span style="font-family:'Cormorant Garamond',serif;color:#C9A96E;font-size:1.2rem;font-weight:500;">01</span>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:500;color:#0B1F3A;margin-bottom:0.5rem;">Consultation</h3>
+        <p class="text-gray-500 text-xs leading-relaxed font-light">A 60-minute private session with Dr. Marchetti to discuss your goals and review your dental history.</p>
+      </div>
+
+      <div class="process-step text-center">
+        <div style="width:48px;height:48px;border-radius:50%;background:#0B1F3A;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <span style="font-family:'Cormorant Garamond',serif;color:#C9A96E;font-size:1.2rem;font-weight:500;">02</span>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:500;color:#0B1F3A;margin-bottom:0.5rem;">Digital Design</h3>
+        <p class="text-gray-500 text-xs leading-relaxed font-light">We create a high-resolution 3D simulation of your new smile before any procedure begins.</p>
+      </div>
+
+      <div class="process-step text-center">
+        <div style="width:48px;height:48px;border-radius:50%;background:#0B1F3A;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <span style="font-family:'Cormorant Garamond',serif;color:#C9A96E;font-size:1.2rem;font-weight:500;">03</span>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:500;color:#0B1F3A;margin-bottom:0.5rem;">Treatment</h3>
+        <p class="text-gray-500 text-xs leading-relaxed font-light">Your bespoke treatment is delivered with precision technology and the highest-grade materials.</p>
+      </div>
+
+      <div class="process-step text-center">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#C9A96E,#B8924F);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <span style="font-family:'Cormorant Garamond',serif;color:#0B1F3A;font-size:1.2rem;font-weight:600;">04</span>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:500;color:#0B1F3A;margin-bottom:0.5rem;">Aftercare</h3>
+        <p class="text-gray-500 text-xs leading-relaxed font-light">Ongoing concierge support and annual reviews to ensure your results remain perfect.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════ -->
+<section id="testimonials" class="py-24 px-5 sm:px-8 bg-[#F3EFE8]">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-12">
+      <div class="section-label mb-4">Patient Stories</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.2;color:#0B1F3A;">Words From Our<br/><em>Patients</em></h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="testimonial-card">
+        <div class="stars mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed font-light mt-6 mb-6">
+          "I'd been self-conscious about my smile for fifteen years. Three appointments later, Dr. Marchetti gave me something I never thought I'd have: the confidence to smile without thinking about it. The veneers look completely natural — my colleagues had no idea."
+        </p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0B1F3A,#133466);display:flex;align-items:center;justify-content:center;color:#C9A96E;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;flex-shrink:0;">S</div>
+          <div>
+            <div style="font-weight:600;font-size:0.85rem;color:#0B1F3A;">Sophia R.</div>
+            <div style="font-size:0.7rem;color:#8a7a6a;letter-spacing:0.05em;">Investment Director, Manhattan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" style="border-color:#C9A96E;">
+        <div class="stars mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed font-light mt-6 mb-6">
+          "The Invisalign process was effortless. I was presenting to boards and clients throughout — nobody noticed a thing. The concierge check-ins were a touch I genuinely didn't expect from a dental practice. Worth every cent."
+        </p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#C9A96E,#B8924F);display:flex;align-items:center;justify-content:center;color:#0B1F3A;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;flex-shrink:0;">J</div>
+          <div>
+            <div style="font-weight:600;font-size:0.85rem;color:#0B1F3A;">James K.</div>
+            <div style="font-size:0.7rem;color:#8a7a6a;letter-spacing:0.05em;">Founder & CEO, FinTech</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm leading-relaxed font-light mt-6 mb-6">
+          "Two implants on the upper left — I was terrified. The procedure was painless and the result is indistinguishable from my natural teeth. Dr. Marchetti is a true craftsperson. I refer every friend who asks, without hesitation."
+        </p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0B1F3A,#1A4080);display:flex;align-items:center;justify-content:center;color:#C9A96E;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;flex-shrink:0;">A</div>
+          <div>
+            <div style="font-weight:600;font-size:0.85rem;color:#0B1F3A;">Amara T.</div>
+            <div style="font-size:0.7rem;color:#8a7a6a;letter-spacing:0.05em;">Partner, Law Firm — Midtown</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     LEAD CAPTURE FORM
+═══════════════════════════════════════════════ -->
+<section id="contact" class="form-section py-24 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <!-- LEFT: COPY -->
+      <div>
+        <div class="section-label text-[#C9A96E] mb-5">Private Consultation</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.1;color:#FAF8F5;">
+          Begin Your<br/><em style="font-style:italic;">Transformation</em><br/><span style="font-weight:600;">Today.</span>
+        </h2>
+        <p style="color:rgba(250,248,245,0.55);font-size:0.9rem;line-height:1.8;max-width:340px;margin-top:1.5rem;font-weight:300;">
+          Complete the form and our patient concierge will contact you within 2 hours to confirm your appointment. All consultations are strictly confidential.
+        </p>
+
+        <div class="mt-10 space-y-5">
+          <div class="flex items-start gap-4">
+            <div style="width:36px;height:36px;border:1px solid rgba(201,169,110,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="color:#FAF8F5;font-size:0.82rem;font-weight:500;letter-spacing:0.05em;">Studio Address</div>
+              <div style="color:rgba(250,248,245,0.5);font-size:0.8rem;font-weight:300;margin-top:0.2rem;">565 Park Avenue, Suite 1200, New York, NY 10065</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div style="width:36px;height:36px;border:1px solid rgba(201,169,110,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="color:#FAF8F5;font-size:0.82rem;font-weight:500;letter-spacing:0.05em;">Direct Line</div>
+              <div style="color:rgba(250,248,245,0.5);font-size:0.8rem;font-weight:300;margin-top:0.2rem;">(212) 555-0184 — Mon–Sat, 8am–6pm</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div style="width:36px;height:36px;border:1px solid rgba(201,169,110,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="color:#FAF8F5;font-size:0.82rem;font-weight:500;letter-spacing:0.05em;">Email</div>
+              <div style="color:rgba(250,248,245,0.5);font-size:0.8rem;font-weight:300;margin-top:0.2rem;">concierge@lumiere-dental.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="form-wrap p-8 sm:p-10 relative">
+        <div class="form-section-number">I</div>
+
+        <!-- SUCCESS MESSAGE (hidden by default) -->
+        <div id="successBox" class="success-box">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" style="margin:0 auto 1rem;display:block;"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;color:#FAF8F5;margin-bottom:0.5rem;">Request Received</h3>
+          <p style="color:rgba(250,248,245,0.6);font-size:0.85rem;font-weight:300;line-height:1.7;">Our concierge will contact you within 2 hours to confirm your private consultation. We look forward to meeting you.</p>
+        </div>
+
+        <!-- FORM -->
+        <form id="consultForm" action="https://formspree.io/f/mwvzzjew" method="POST" class="space-y-5">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="Name" class="form-label">Full Name</label>
+              <input type="text" id="Name" name="Name" placeholder="Dr. Jane Smith" required class="form-input" />
+            </div>
+            <div>
+              <label for="Phone" class="form-label">Phone Number</label>
+              <input type="tel" id="Phone" name="Phone" placeholder="+1 (212) 000-0000" required class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="Email" class="form-label">Email Address</label>
+            <input type="email" id="Email" name="Email" placeholder="jane@company.com" required class="form-input" />
+          </div>
+
+          <div>
+            <label for="Treatment" class="form-label">Desired Treatment</label>
+            <select id="Treatment" name="Treatment" class="form-input" style="cursor:pointer;">
+              <option value="" disabled selected>Select a treatment…</option>
+              <option value="Porcelain Veneers">Porcelain Veneers</option>
+              <option value="Invisalign">Invisalign</option>
+              <option value="Dental Implants">Dental Implants</option>
+              <option value="General Consultation">General Consultation</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="PreferredDate" class="form-label">Preferred Date</label>
+            <input type="date" id="PreferredDate" name="Preferred Date" class="form-input" />
+          </div>
+
+          <!-- Error message -->
+          <div id="formError" style="display:none;color:#f87171;font-size:0.78rem;font-weight:400;letter-spacing:0.03em;">
+            Something went wrong. Please try again or call us directly.
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="submitBtn" class="btn-primary w-full text-center" style="width:100%;display:block;text-align:center;padding:1.05rem 2rem;">
+              <span id="btnText">Request Private Consultation</span>
+              <span id="btnLoading" style="display:none;">Sending…</span>
+            </button>
+          </div>
+
+          <p style="color:rgba(250,248,245,0.3);font-size:0.68rem;text-align:center;letter-spacing:0.05em;line-height:1.6;">
+            Your information is protected by 256-bit encryption and will never be shared.
+          </p>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="py-12 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-[rgba(201,169,110,0.1)]">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="2" fill="rgba(201,169,110,0.15)"/>
+            <path d="M8 20C8 15 10 10 14 9C18 10 20 15 20 20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="7.5" r="2" fill="#C9A96E"/>
+          </svg>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#FAF8F5;line-height:1.1;">Lumière</div>
+            <div style="font-family:'Outfit',sans-serif;font-size:0.5rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#8a7a6a;margin-top:1px;">Dental Studio</div>
+          </div>
+        </div>
+        <p style="color:rgba(250,248,245,0.35);font-size:0.78rem;line-height:1.8;font-weight:300;max-width:240px;">
+          New York's premier cosmetic dentistry atelier. By appointment only.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#C9A96E;font-weight:500;margin-bottom:1rem;">Treatments</div>
+          <ul class="space-y-2">
+            <li><a href="#contact" class="footer-link">Porcelain Veneers</a></li>
+            <li><a href="#contact" class="footer-link">Invisalign®</a></li>
+            <li><a href="#contact" class="footer-link">Dental Implants</a></li>
+            <li><a href="#contact" class="footer-link">Teeth Whitening</a></li>
+            <li><a href="#contact" class="footer-link">Smile Makeover</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#C9A96E;font-weight:500;margin-bottom:1rem;">Studio</div>
+          <ul class="space-y-2">
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#testimonials" class="footer-link">Patient Stories</a></li>
+            <li><a href="#contact" class="footer-link">Consultation</a></li>
+            <li><a href="#" class="footer-link">Financing</a></li>
+            <li><a href="#" class="footer-link">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#C9A96E;font-weight:500;margin-bottom:1rem;">Contact</div>
+        <div class="space-y-2">
+          <div class="footer-link" style="color:rgba(250,248,245,0.45);">565 Park Avenue, Suite 1200</div>
+          <div class="footer-link" style="color:rgba(250,248,245,0.45);">New York, NY 10065</div>
+          <a href="tel:+12125550184" class="footer-link block mt-3">(212) 555-0184</a>
+          <a href="mailto:concierge@lumiere-dental.com" class="footer-link block">concierge@lumiere-dental.com</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p style="color:rgba(250,248,245,0.25);font-size:0.72rem;letter-spacing:0.04em;">
+        © 2025 Lumière Dental Studio LLC. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="footer-link" style="font-size:0.72rem;">Privacy Policy</a>
+        <a href="#" class="footer-link" style="font-size:0.72rem;">Terms of Service</a>
+        <a href="#" class="footer-link" style="font-size:0.72rem;">HIPAA Notice</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     NATIVE JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // ── NAV: Add shadow on scroll ──────────────────────
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      nav.classList.add('nav-scrolled');
+    } else {
+      nav.classList.remove('nav-scrolled');
+    }
+  }, { passive: true });
+
+  // ── SMOOTH ANCHOR SCROLLING ────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 72; // nav height
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── FORM: AJAX SUBMISSION via Formspree ───────────
+  const form = document.getElementById('consultForm');
+  const successBox = document.getElementById('successBox');
+  const formError = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const btnLoading = document.getElementById('btnLoading');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Reset states
+    formError.style.display = 'none';
+    submitBtn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline';
+
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        // Show success, hide form
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+      } else {
+        const json = await response.json().catch(() => ({}));
+        throw new Error(json.error || 'Network error');
+      }
+    } catch (err) {
+      formError.style.display = 'block';
+      submitBtn.disabled = false;
+      btnText.style.display = 'inline';
+      btnLoading.style.display = 'none';
+    }
+  });
+
+  // ── INTERSECTION OBSERVER: Fade-in elements ────────
+  const fadeEls = document.querySelectorAll('.service-card, .testimonial-card, .about-stat, .process-step');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = entry.target.style.transform.replace('translateY(20px)', 'translateY(0)');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  fadeEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
